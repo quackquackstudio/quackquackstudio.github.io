@@ -5,6 +5,319 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quack Quack Studio</title>
 <meta name="description" content="Quack Quack Studio สตูดิโอเกมมือถือจากประเทศไทย ผู้สร้าง MysticAstro ไพ่ทาโรต์ 78 ใบ และ Hide the Coin">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<meta property="og:title" content="Quack Quack Studio">
+<meta property="og:description" content="เกมมือถือเล็ก ๆ ที่ทำด้วยใจ จากประเทศไทย">
+<meta property="og:image" content="duck-400.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a cheerful indie game studio, playful but tidy
+   IDEA   the studio's own title card: yellow sunburst, crowned duck, chunky black lettering
+   PICTURE the crowned duck on spinning sunburst rays filling the hero; each game then gets its own world panel
+   COLOUR sunburst yellow ground, ink black, duck white; MysticAstro panel in its own wine and gold
+   TYPE   Prompt 800 for display (rounded geometric like the intro wordmark, Thai + Latin), Prompt 400 body
+   LAYOUT laptop: nav, hero title left of a big duck on rays; games as full-width bands; phone: title, duck, buttons */
+:root{color-scheme:light dark;--sun:#f6c636;--sun2:#f9d65e;--ink:#141210;--paper:light-dark(#fffaf0,#16130f);--card:light-dark(#ffffff,#221d17);--text:light-dark(#1d1a16,#f4ede0);--mute:light-dark(#5a5249,#c2b8a8);--line:light-dark(#e9dfc9,#3a3228);--wine:#4a0b12;--wine2:#2a060a;--gold:#e8c873;--coin:#f2b630}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.6 "Prompt",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:clamp(26px,3vw,36px)}
+p{margin:0}
+[hidden]{display:none!important}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--sun);color:var(--ink);border-bottom:3px solid var(--ink)}
+.nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;margin-right:auto}
+.brand img{width:40px;height:40px;object-fit:contain}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px}
+.links a:hover,.links a:focus-visible{background:var(--ink);color:var(--sun);outline:none}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:600 14px "Prompt",sans-serif;border:0;background:none;color:var(--ink);padding:7px 12px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--sun)}
+/* hero */
+.hero{background:var(--sun);color:var(--ink);position:relative;overflow:hidden;border-bottom:3px solid var(--ink)}
+.rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 62% 50%,var(--sun) 0 7.5deg,var(--sun2) 7.5deg 15deg);animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;padding:clamp(36px,6vw,80px) max(5vw,16px) clamp(44px,6vw,88px)}
+.hero h1{font-size:clamp(46px,7.4vw,96px);line-height:.98}
+.hero h1 span{display:block}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:30em;margin:22px 0 28px;font-weight:500}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none;border:3px solid var(--ink);background:var(--ink);color:#fff;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:hover,.btn:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);outline:none}
+.btn svg{width:20px;height:20px;flex:none}
+.duck{position:relative;justify-self:center;width:min(440px,100%)}
+.duck img{width:100%;filter:drop-shadow(10px 12px 0 rgba(20,18,16,.18));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-2deg)}}
+.stamp{position:absolute;right:-2%;bottom:-6%;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.25;transform:rotate(4deg);box-shadow:4px 4px 0 var(--ink)}
+.stamp b{display:block;font-size:26px;font-weight:800;color:#d9483b}
+/* games */
+.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.intro p{color:var(--mute);max-width:34em}
+.game{border:3px solid var(--ink);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);box-shadow:8px 8px 0 var(--ink)}
+.game+.game{margin-top:36px}
+.g-info{padding:clamp(24px,3.6vw,48px);display:flex;flex-direction:column;gap:18px}
+.g-head{display:flex;gap:16px;align-items:center}
+.g-head img{width:84px;height:84px;border-radius:20px;flex:none}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{font-size:14px;padding:6px 12px;border-radius:10px}
+.ma{background:radial-gradient(120% 90% at 100% 0%,#6b1320 0,var(--wine) 45%,var(--wine2) 100%);color:#f4e6cc}
+.ma h3{font-family:"Cormorant Garamond","Prompt",serif;font-weight:700;color:var(--gold);font-size:clamp(34px,4vw,48px);letter-spacing:0}
+.ma .tag{background:var(--gold);color:var(--wine2)}
+.ma .chips li{background:rgba(232,200,115,.12);border:1px solid rgba(232,200,115,.35)}
+.ma p{color:#e6d5b8}
+.ma .btn{background:var(--gold);color:var(--wine2);border-color:var(--ink)}
+.ma .btn.alt{background:transparent;color:var(--gold);border-color:var(--gold);box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.shots{position:relative;display:flex;gap:14px;padding:clamp(20px,3vw,40px);align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(0,0,0,0),rgba(0,0,0,.35))}
+.phone{flex:0 1 190px;max-width:190px;border-radius:26px;border:6px solid #120507;background:#120507;overflow:hidden;box-shadow:0 18px 30px rgba(0,0,0,.45)}
+.phone img{aspect-ratio:9/16;object-fit:cover;width:100%}
+.phone:nth-child(1){transform:rotate(-5deg) translateY(10px)}
+.phone:nth-child(2){transform:translateY(-14px);z-index:1}
+.phone:nth-child(3){transform:rotate(5deg) translateY(10px)}
+.htc{background:#1f7a5c;color:#effaf3}
+.htc h3{color:#fff}
+.htc .tag{background:#fff;color:#1f7a5c}
+.htc .chips li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.htc p{color:#d9f1e4}
+.htc .btn{background:#fff;color:var(--ink)}
+.shots.green .phone{border-color:#0b2a20;background:#0b2a20}
+.table{display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 70% at 50% 40%,#2c9a74,#145a43);padding:24px}
+.table svg{width:100%;max-width:460px;height:auto}
+/* about */
+.about{background:var(--card);border-block:3px solid var(--ink)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about p+p{margin-top:14px}
+.about .lead2{font-size:clamp(19px,1.8vw,22px);font-weight:500;color:var(--text)}
+.values{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.values li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;padding:16px;border:2px solid var(--line);border-radius:18px;background:var(--paper)}
+.values i{width:52px;height:52px;border-radius:14px;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;font-style:normal}
+.values i svg{width:26px;height:26px}
+.values b{display:block;font-size:17px}
+.values span{color:var(--mute);font-size:15px}
+/* contact */
+.contact{background:var(--ink);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
+.contact h2{color:var(--sun)}
+.contact p{color:#d8d2c6;margin-top:14px;max-width:34em}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.mail code{font:600 clamp(16px,2vw,20px) "Prompt",sans-serif;overflow-wrap:anywhere;color:#fff}
+.mail button{font:600 14px "Prompt",sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--sun);background:none;color:var(--sun);cursor:pointer}
+.mail button:hover,.mail button:focus-visible{background:var(--sun);color:var(--ink);outline:none}
+.contact .duckmini{justify-self:center;width:min(240px,70%);transform:rotate(-6deg)}
+footer{background:var(--ink);color:#b9b2a6;border-top:1px solid #333;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;padding:22px max(5vw,16px)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:#e9e2d4}
+@media(max-width:860px){
+.hero .wrap,.game,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.duck{width:min(320px,80%);grid-row:1}
+.hero .wrap{text-align:left}
+.shots{padding:24px 16px 32px}
+.game .shots,.game .table{grid-row:1}
+.contact .duckmini{display:none}
+}
+@media(max-width:600px){
+.links{display:none}
+.phone:nth-child(3){display:none}
+.stamp{right:0;font-size:13px}.stamp b{font-size:24px}
+.g-head img{width:64px;height:64px;border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){.rays,.duck img,.cup{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="duck-400.png" alt="">Quack Quack Studio</a>
+    <nav class="links" aria-label="Main">
+      <a href="#games"><span data-l="th">เกมของเรา</span><span data-l="en">Games</span></a>
+      <a href="#about"><span data-l="th">เกี่ยวกับเรา</span><span data-l="en">About</span></a>
+      <a href="#contact"><span data-l="th">ติดต่อ</span><span data-l="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-th" aria-pressed="true">ไทย</button>
+      <button type="button" id="lang-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1><span>Quack</span><span>Quack</span><span>Studio</span></h1>
+      <p class="lead"><span data-l="th">สตูดิโอเกมมือถือเล็ก ๆ จากประเทศไทย เราทำเกมที่เปิดแล้วเล่นได้ทันที สวยในทุกรายละเอียด และสนุกพอให้อยากกลับมาเล่นอีก</span><span data-l="en">A small mobile game studio from Thailand. We make games you can pick up in seconds, polished in every detail, and fun enough to come back to.</span></p>
+      <div class="btns">
+        <a class="btn" href="#games"><span data-l="th">ดูเกมของเรา</span><span data-l="en">See our games</span></a>
+        <a class="btn alt" href="#contact"><span data-l="th">ติดต่อเรา</span><span data-l="en">Get in touch</span></a>
+      </div>
+    </div>
+    <div class="duck">
+      <img src="duck.png" alt="Quack Quack Studio mascot: a white duck wearing a black crown" width="372" height="379">
+      <div class="stamp"><b>NEW</b><span data-l="th">MysticAstro มาแล้ว</span><span data-l="en">MysticAstro is out</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="games">
+  <div class="wrap">
+    <div class="intro">
+      <h2><span data-l="th">เกมของเรา</span><span data-l="en">Our games</span></h2>
+      <p><span data-l="th">เกมสั้น ๆ ที่เปิดแล้วเล่นได้ทันที ไม่ต้องสมัครสมาชิก</span><span data-l="en">Short, pick-up-and-play games with no sign-up.</span></p>
+    </div>
+
+    <article class="game ma" aria-labelledby="ma-t">
+      <div class="g-info">
+        <div class="g-head">
+          <img src="mysticastro-icon.png" alt="MysticAstro app icon" width="84" height="84">
+          <div>
+            <span class="tag"><span data-l="th">เปิดให้ดาวน์โหลดแล้ว</span><span data-l="en">Out now</span></span>
+            <h3 id="ma-t">MysticAstro</h3>
+          </div>
+        </div>
+        <p><span data-l="th">ดูดวงไพ่ทาโรต์ด้วยสำรับครบ 78 ใบ ในสไตล์ Dark Romantic Gothic ตั้งคำถาม สับไพ่ แล้วเลือกไพ่ด้วยมือของคุณเอง ทุกใบมีความหมายทั้งหัวตั้งและหัวกลับ พร้อมสรุปคำทำนายที่อ่านง่าย</span><span data-l="en">A full 78-card tarot deck in a dark romantic gothic style. Ask your question, shuffle, and pick the cards yourself. Every card has upright and reversed meanings, with an easy-to-read summary.</span></p>
+        <ul class="chips">
+          <li><span data-l="th">ไพ่ 1, 3 และ 10 ใบ</span><span data-l="en">1, 3 and 10-card spreads</span></li>
+          <li><span data-l="th">ไพ่ประจำวัน</span><span data-l="en">Card of the day</span></li>
+          <li><span data-l="th">คลังความหมาย 78 ใบ</span><span data-l="en">78-card library</span></li>
+          <li><span data-l="th">7 ภาษา</span><span data-l="en">7 languages</span></li>
+          <li><span data-l="th">เล่นได้ไม่ต้องใช้เน็ต</span><span data-l="en">Works offline</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.mysticastro.tarot" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.2.4-.9 0-1.1L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>
+            <span data-l="th">ดาวน์โหลดบน Google Play</span><span data-l="en">Get it on Google Play</span></a>
+          <a class="btn alt" href="privacy.html"><span data-l="th">นโยบายความเป็นส่วนตัว</span><span data-l="en">Privacy policy</span></a>
+        </div>
+      </div>
+      <div class="shots" aria-label="MysticAstro screenshots">
+        <div class="phone"><img src="ma-shot-2.webp" alt="Choosing cards from the spread" loading="lazy" width="540" height="960"></div>
+        <div class="phone"><img src="ma-shot-1.webp" alt="MysticAstro home screen with a fan of cards" loading="lazy" width="540" height="960"></div>
+        <div class="phone"><img src="ma-shot-3.webp" alt="A finished reading with card meanings" loading="lazy" width="540" height="960"></div>
+      </div>
+    </article>
+
+    <article class="game htc" aria-labelledby="htc-t">
+      <div class="g-info">
+        <div class="g-head">
+          <img src="htc-icon.png" alt="Hide the Coin app icon" width="84" height="84">
+          <div>
+            <span class="tag"><span data-l="th">กำลังทดสอบ เร็ว ๆ นี้</span><span data-l="en">In testing, coming soon</span></span>
+            <h3 id="htc-t">Hide the Coin</h3>
+          </div>
+        </div>
+        <p><span data-l="th">เกมสลับถ้วยหาเหรียญ จับตาเหรียญใต้ถ้วยให้ดี แล้วทายว่าหลังสลับเหรียญอยู่ใบไหน ถ้วยไม่เคยสลับแบบเดิมซ้ำสองครั้ง ทายถูกได้เหรียญรางวัลไปแลกสกินใหม่</span><span data-l="en">Keep your eye on it. The cups never shuffle the same way twice. Guess right to earn coins and spend them on new skins.</span></p>
+        <ul class="chips">
+          <li><span data-l="th">2 ถึง 9 ถ้วย</span><span data-l="en">2 to 9 cups</span></li>
+          <li><span data-l="th">4 ระดับความยาก</span><span data-l="en">4 difficulty levels</span></li>
+          <li><span data-l="th">สะสมเหรียญทองแดง เงิน ทอง</span><span data-l="en">Bronze, silver and gold</span></li>
+          <li><span data-l="th">ร้านสกินถ้วยและเหรียญ</span><span data-l="en">Cup and coin skin shop</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn" href="#contact"><span data-l="th">อยากร่วมทดสอบ? ติดต่อเรา</span><span data-l="en">Want to test it? Contact us</span></a>
+        </div>
+      </div>
+      <div class="shots green" aria-label="Hide the Coin screenshots">
+        <div class="phone"><img src="htc-shot-1.webp" alt="Watch the coin under the cup" loading="lazy" width="540" height="960"></div>
+        <div class="phone"><img src="htc-shot-2.webp" alt="Correct guess, plus 3 bronze" loading="lazy" width="540" height="960"></div>
+        <div class="phone"><img src="htc-shot-3.webp" alt="Seven cups on the table" loading="lazy" width="540" height="960"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2><span data-l="th">เกี่ยวกับเรา</span><span data-l="en">About us</span></h2>
+      <p class="lead2" style="margin-top:18px"><span data-l="th">Quack Quack Studio คือสตูดิโออิสระเล็ก ๆ ที่ตั้งใจทำเกมมือถือให้คนไทยและคนทั่วโลกเล่นได้อย่างสบายใจ</span><span data-l="en">Quack Quack Studio is a small independent studio making mobile games that people in Thailand and around the world can enjoy with peace of mind.</span></p>
+      <p><span data-l="th">เราเชื่อว่าเกมดี ๆ ไม่จำเป็นต้องใหญ่ ขอแค่เปิดแล้วเข้าใจทันที ภาพสวย และเคารพเวลากับข้อมูลของผู้เล่น ทุกเกมของเราผ่านการทดสอบกับผู้เล่นจริงก่อนเปิดตัว และเรายังรับฟังความคิดเห็นเพื่อปรับปรุงอยู่เสมอ</span><span data-l="en">We believe a good game doesn't need to be big. It should make sense the moment you open it, look lovely, and respect your time and your data. Every game is tested with real players before launch, and we keep improving it from your feedback.</span></p>
+    </div>
+    <ul class="values">
+      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#141210" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17l9-10"/></svg></i><div><b><span data-l="th">เล่นง่าย</span><span data-l="en">Easy to play</span></b><span><span data-l="th">มีหน้าแนะนำวิธีเล่น ไม่ต้องสมัครสมาชิก</span><span data-l="en">A short how-to on first launch, no sign-up</span></span></div></li>
+      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#141210" stroke-width="2.2"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" fill="none" stroke="#141210" stroke-width="2"/></svg></i><div><b><span data-l="th">หลายภาษา</span><span data-l="en">Many languages</span></b><span><span data-l="th">MysticAstro รองรับ 7 ภาษาในเอเชียและภาษาอังกฤษ</span><span data-l="en">MysticAstro speaks 7 languages across Asia and English</span></span></div></li>
+      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6z" fill="none" stroke="#141210" stroke-width="2.2" stroke-linejoin="round"/></svg></i><div><b><span data-l="th">ใส่ใจความเป็นส่วนตัว</span><span data-l="en">Privacy first</span></b><span><span data-l="th">ประวัติการเล่นเก็บไว้ในเครื่องของคุณเท่านั้น</span><span data-l="en">Your play history stays on your phone</span></span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2><span data-l="th">คุยกับเราได้เลย</span><span data-l="en">Say hello</span></h2>
+      <p><span data-l="th">มีคำแนะนำ พบปัญหาในเกม อยากร่วมทดสอบเกมใหม่ หรือสนใจร่วมงาน ส่งอีเมลมาได้เลย เราอ่านทุกฉบับ</span><span data-l="en">Ideas, a bug to report, want to test our next game, or interested in working together? Send us an email. We read every one.</span></p>
+      <div class="mail">
+        <code id="email">kongkiatladdapun@gmail.com</code>
+        <button type="button" id="copy"><span data-l="th">คัดลอกอีเมล</span><span data-l="en">Copy email</span></button>
+        <a class="btn alt" href="mailto:kongkiatladdapun@gmail.com"><span data-l="th">เขียนอีเมล</span><span data-l="en">Write email</span></a>
+      </div>
+    </div>
+    <img class="duckmini" src="duck-400.png" alt="" width="240" height="244">
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Quack Quack Studio</span>
+    <nav aria-label="Footer">
+      <a href="privacy.html"><span data-l="th">นโยบายความเป็นส่วนตัว MysticAstro</span><span data-l="en">MysticAstro privacy policy</span></a>
+      <a href="https://play.google.com/store/apps/details?id=com.mysticastro.tarot" target="_blank" rel="noopener">Google Play</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  const setLang = l => {
+    document.documentElement.lang = l;
+    for (const el of document.querySelectorAll('[data-l]')) el.hidden = el.dataset.l !== l;
+    document.getElementById('lang-th').setAttribute('aria-pressed', l === 'th');
+    document.getElementById('lang-en').setAttribute('aria-pressed', l === 'en');
+    try { localStorage.setItem('qq-lang', l); } catch (e) {}
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('qq-lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || 'th').toLowerCase().startsWith('th') ? 'th' : 'en'));
+  document.getElementById('lang-th').addEventListener('click', () => setLang('th'));
+  document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    const label = btn.innerHTML;
+    try {
+      await navigator.clipboard.writeText(document.getElementById('email').textContent);
+      btn.textContent = document.documentElement.lang === 'th' ? 'คัดลอกแล้ว ✓' : 'Copied ✓';
+    } catch (e) {
+      btn.textContent = document.documentElement.lang === 'th' ? 'คัดลอกไม่ได้ เลือกข้อความแทน' : 'Select the text to copy';
+    }
+    setTimeout(() => { btn.innerHTML = label; setLang(document.documentElement.lang); }, 1800);
+  });
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quack Quack Studio</title>
+<meta name="description" content="Quack Quack Studio สตูดิโอเกมมือถือจากประเทศไทย ผู้สร้าง MysticAstro ไพ่ทาโรต์ 78 ใบ และ Hide the Coin">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/favicon-180.png">
 <meta property="og:title" content="Quack Quack Studio">
