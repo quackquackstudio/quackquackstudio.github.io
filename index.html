@@ -97,6 +97,26 @@ p{margin:0}
 .shots.green .phone{border-color:#0b2a20;background:#0b2a20}
 .table{display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 70% at 50% 40%,#2c9a74,#145a43);padding:24px}
 .table svg{width:100%;max-width:460px;height:auto}
+/* djs */
+.djs{background:radial-gradient(120% 80% at 50% 0%,#2a1b4a 0,#120c22 55%,#0a0714 100%);color:#f3ecff;border-block:3px solid var(--ink)}
+.djs h2{color:#f6c636}
+.djs .intro p{color:#cfc4e6}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(246,198,54,.14);border:1px solid rgba(246,198,54,.5);color:#f6c636}
+.djgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.dj{position:relative;border-radius:22px;overflow:hidden;background:#1b1330;border:2px solid var(--c,#f6c636);box-shadow:6px 6px 0 #000}
+.dj img{width:100%;aspect-ratio:600/770;object-fit:cover}
+.dj .cap{position:absolute;inset:auto 0 0 0;padding:44px 14px 14px;background:linear-gradient(180deg,rgba(10,7,20,0),rgba(10,7,20,.92) 55%)}
+.dj b{display:block;font-size:22px;font-weight:800;line-height:1.1;color:#fff}
+.dj b small{font-size:14px;font-weight:500;color:#d9cdf0;margin-left:6px}
+.dj span{display:block;font-size:14px;line-height:1.45;color:#e2d9f3;margin-top:6px}
+.dj i{position:absolute;top:10px;left:10px;font-style:normal;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(10,7,20,.75);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.dj .sw{display:flex;gap:4px;margin-top:8px}
+.dj .sw em{width:16px;height:6px;border-radius:3px;background:var(--a)}
+.dj .sw em+em{background:var(--b)}
+.djs .btns{margin-top:28px}
+.djs .btn{background:#f6c636;color:#141210}
+@media(max-width:1000px){.djgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.djgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dj b{font-size:18px}.dj span{font-size:13px}}
 /* about */
 .about{background:var(--card);border-block:3px solid var(--ink)}
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
@@ -145,6 +165,7 @@ footer a{color:#e9e2d4}
     <a class="brand" href="#top"><img src="duck-400.png" alt="">Quack Quack Studio</a>
     <nav class="links" aria-label="Main">
       <a href="#games"><span data-l="th">เกมของเรา</span><span data-l="en">Games</span></a>
+      <a href="#djs"><span data-l="th">DJ</span><span data-l="en">DJs</span></a>
       <a href="#about"><span data-l="th">เกี่ยวกับเรา</span><span data-l="en">About</span></a>
       <a href="#contact"><span data-l="th">ติดต่อ</span><span data-l="en">Contact</span></a>
     </nav>
@@ -161,10 +182,10 @@ footer a{color:#e9e2d4}
   <div class="wrap">
     <div>
       <h1><span>Quack</span><span>Quack</span><span>Studio</span></h1>
-      <p class="lead"><span data-l="th">สตูดิโอเกมมือถือเล็ก ๆ จากประเทศไทย เราทำเกมที่เปิดแล้วเล่นได้ทันที สวยในทุกรายละเอียด และสนุกพอให้อยากกลับมาเล่นอีก</span><span data-l="en">A small mobile game studio from Thailand. We make games you can pick up in seconds, polished in every detail, and fun enough to come back to.</span></p>
+      <p class="lead"><span data-l="th">สตูดิโอเล็ก ๆ จากประเทศไทย ทำเกมมือถือที่เปิดแล้วเล่นได้ทันที และมีทีม DJ ศิลปิน AI อีก 5 คน</span><span data-l="en">A small studio from Thailand making pick-up-and-play mobile games, home to a crew of five AI DJ artists.</span></p>
       <div class="btns">
         <a class="btn" href="#games"><span data-l="th">ดูเกมของเรา</span><span data-l="en">See our games</span></a>
-        <a class="btn alt" href="#contact"><span data-l="th">ติดต่อเรา</span><span data-l="en">Get in touch</span></a>
+        <a class="btn alt" href="#djs"><span data-l="th">พบกับ DJ</span><span data-l="en">Meet the DJs</span></a>
       </div>
     </div>
     <div class="duck">
@@ -238,6 +259,28 @@ footer a{color:#e9e2d4}
         <div class="phone"><img src="htc-shot-3.webp" alt="Seven cups on the table" loading="lazy" width="540" height="960"></div>
       </div>
     </article>
+  </div>
+</section>
+
+<section class="band djs" id="djs">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="badge">✦ <span data-l="th">ศิลปิน AI</span><span data-l="en">AI artists</span></span>
+        <h2 style="margin-top:12px"><span data-l="th">DJ ของเรา</span><span data-l="en">Our DJs</span></h2>
+      </div>
+      <p><span data-l="th">ทีม DJ ศิลปิน AI 5 คนของ Quack Quack Studio แต่ละคนมีสไตล์และสีประจำตัวของตัวเอง ทั้งคลิปบนเวที คอนเสิร์ต และงานเคานต์ดาวน์ปีใหม่ 2027</span><span data-l="en">Quack Quack Studio's five AI DJ artists, each with her own style and colours, from stage clips and concerts to the 2027 New Year countdown.</span></p>
+    </div>
+    <ul class="djgrid">
+      <li class="dj" style="--c:#e8c873;--a:#ffffff;--b:#e8c873"><img src="dj-wigi.webp" alt="DJ WiGi, AI artist" loading="lazy" width="600" height="770"><i>AI</i><div class="cap"><b>WiGi<small>วีจี้</small></b><div class="sw"><em></em><em></em></div><span><span data-l="th">ขี้เล่น สายแดนซ์ พลังเต็มเวที</span><span data-l="en">Playful dance-floor energy</span></span></div></li>
+      <li class="dj" style="--c:#d4283b;--a:#d4283b;--b:#4a4a4a"><img src="dj-ruby.webp" alt="DJ Ruby, AI artist" loading="lazy" width="600" height="770"><i>AI</i><div class="cap"><b>Ruby<small>รูบี้</small></b><div class="sw"><em></em><em></em></div><span><span data-l="th">โกธิก เท่ ดุ ผมแดงไวน์ คู่หูของ WiGi</span><span data-l="en">Gothic, cool, wine-red hair; WiGi's partner in crime</span></span></div></li>
+      <li class="dj" style="--c:#9fd3f5;--a:#9fd3f5;--b:#e33b3b"><img src="dj-emma.webp" alt="DJ Emma, AI artist" loading="lazy" width="600" height="770"><i>AI</i><div class="cap"><b>Emma<small>เอมม่า</small></b><div class="sw"><em></em><em></em></div><span><span data-l="th">สดใส ขี้เล่น ยิ้มมุมปากเป็นเอกลักษณ์</span><span data-l="en">Bright and playful with a signature half-smile</span></span></div></li>
+      <li class="dj" style="--c:#c8102e;--a:#c8102e;--b:#e8c873"><img src="dj-miss1.webp" alt="DJ Miss1, AI artist" loading="lazy" width="600" height="770"><i>AI</i><div class="cap"><b>Miss1<small>มิสวัน</small></b><div class="sw"><em></em><em></em></div><span><span data-l="th">ผมขาวในชุดฮั่นฝูแดง นิ่ง สง่า</span><span data-l="en">White hair, red Hanfu, calm and elegant</span></span></div></li>
+      <li class="dj" style="--c:#f6c636;--a:#f6c636;--b:#3a3a3a"><img src="dj-meji.webp" alt="DJ MeJi, AI artist" loading="lazy" width="600" height="770"><i>AI</i><div class="cap"><b>MeJi<small>มิจิ</small></b><div class="sw"><em></em><em></em></div><span><span data-l="th">สาวร็อก มั่นใจ พลังเต็ม</span><span data-l="en">Rocker girl, confident, full power</span></span></div></li>
+    </ul>
+    <div class="btns">
+      <a class="btn" href="https://www.facebook.com/Hawaral0l" target="_blank" rel="noopener"><span data-l="th">ติดตาม DJ บน Facebook</span><span data-l="en">Follow the DJs on Facebook</span></a>
+    </div>
   </div>
 </section>
 
