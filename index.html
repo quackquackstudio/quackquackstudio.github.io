@@ -117,6 +117,18 @@ p{margin:0}
 .djs .btns{margin-top:28px}
 .djs .btn{background:#f6c636;color:#141210}
 .djs .btn.alt{background:transparent;color:#f6c636;border-color:#f6c636;box-shadow:4px 4px 0 #000}
+.tracks{margin-top:34px}
+.tracks h3{font-size:20px;font-weight:800;color:#fff;margin:0 0 14px}
+.tracks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tracks a{display:block;color:inherit;text-decoration:none;background:#1b1330;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);height:100%;transition:transform .2s}
+.tracks a:hover{transform:translateY(-3px)}
+.tracks .th{position:relative;display:block}
+.tracks .th img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.tracks .th i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(220,30,30,.92);color:#fff;font-style:normal;display:grid;place-items:center;font-size:17px;padding-left:3px;box-sizing:border-box}
+.tracks b{display:block;padding:10px 12px 0;font-size:15px;color:#fff}
+.tracks a>span:last-child{display:block;padding:4px 12px 12px;font-size:13px;color:#d9cdf0}
+@media(max-width:1000px){.tracks ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tracks ul{gap:12px}.tracks b{font-size:14px}}
 @media(max-width:1000px){.djgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.dj .cap{position:static;padding:10px 12px 14px;background:#1b1330}}
 @media(max-width:600px){.djgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dj b{font-size:18px}.dj span{font-size:13px}}
 /* about */
@@ -280,6 +292,10 @@ footer a{color:#e9e2d4}
       <li class="dj" style="--h:160;--c:#c8102e;--a:#c8102e;--b:#e8c873"><img src="dj-miss1.webp" alt="DJ Miss1, AI artist" loading="lazy" width="600" height="770"><i>AI</i><div class="cap"><b>Miss1<small>หนึ่ง</small></b><em class="g"><span data-l="th">EDM จีน-ไทย</span><span data-l="en">EDM + Asian</span></em><div class="sw"><em></em><em></em></div><span><span data-l="th">ผมขาวในชุดฮั่นฝูแดง นิ่ง สง่า</span><span data-l="en">White hair, red Hanfu, calm and elegant</span></span></div></li>
       <li class="dj" style="--h:170;--c:#f6c636;--a:#f6c636;--b:#3a3a3a"><img src="dj-meji.webp" alt="DJ MeJi, AI artist" loading="lazy" width="600" height="770"><i>AI</i><div class="cap"><b>MeJi<small>เมจิ</small></b><em class="g"><span data-l="th">ร็อก · เมทัล</span><span data-l="en">Rock · Metal</span></em><div class="sw"><em></em><em></em></div><span><span data-l="th">สาวร็อก มั่นใจ พลังเต็ม</span><span data-l="en">Rocker girl, confident, full power</span></span></div></li>
     </ul>
+    <div class="tracks">
+      <h3><span data-l="th">เพลงล่าสุดของ DJ WiGi</span><span data-l="en">Latest from DJ WiGi</span></h3>
+      <ul><li><a href="https://youtu.be/24Gl4YpZLew" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/24Gl4YpZLew/hqdefault.jpg" alt="DJ WiGi – Chill Mix ☕" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><b>Chill Mix ☕</b><span><span data-l="th">DJ WiGi · 28 นาที บอสซ่า & โลไฟ</span><span data-l="en">DJ WiGi · 28 min of bossa & lo-fi</span></span></a></li><li><a href="https://youtu.be/yKb8VGpgyt8" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/yKb8VGpgyt8/hqdefault.jpg" alt="DJ WiGi – Morning Coffee ☕" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><b>Morning Coffee ☕</b><span><span data-l="th">DJ WiGi · บอสซ่าโนวายามเช้า</span><span data-l="en">DJ WiGi · Chill bossa nova</span></span></a></li><li><a href="https://youtu.be/egzIBLLJW9Q" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/egzIBLLJW9Q/hqdefault.jpg" alt="DJ WiGi – Rainy Window Bossa 🌧️" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><b>Rainy Window Bossa 🌧️</b><span><span data-l="th">DJ WiGi · เพลงฟังสบายวันฝนตก</span><span data-l="en">DJ WiGi · Relaxing rain music</span></span></a></li><li><a href="https://youtu.be/L6YCb4DiYqI" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/L6YCb4DiYqI/hqdefault.jpg" alt="DJ WiGi – Wooden Room Bossa 🪵" loading="lazy" width="480" height="360"><i aria-hidden="true">▶</i></span><b>Wooden Room Bossa 🪵</b><span><span data-l="th">DJ WiGi · ชิลในห้องไม้อุ่น ๆ</span><span data-l="en">DJ WiGi · Cozy chill vibes</span></span></a></li></ul>
+    </div>
     <div class="btns">
       <a class="btn" href="https://www.youtube.com/channel/UCDQJlrUJ4z2GyB5HPh_2A5Q" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg><span data-l="th">ฟังเพลง DJ บน YouTube</span><span data-l="en">Listen on YouTube</span></a>
       <a class="btn alt" href="https://www.facebook.com/Hawaral0l" target="_blank" rel="noopener"><span data-l="th">ติดตามบน Facebook</span><span data-l="en">Follow on Facebook</span></a>
